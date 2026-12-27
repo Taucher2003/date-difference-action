@@ -18,7 +18,7 @@ REGEX = r'(?P<full>(<!--timespan:start' \
         r'\((?P<format>[%a-zA-Z-., \/\\\\]+)\)' \
         r'((\((?P<date>[0-9]{4}[- /.](0[1-9]|1[0-2])[- /.](0[1-9]|[12][0-9]|3[01]))\))' \
         r'|(\(env:(?P<id>[0-9]+)\)))' \
-        r'-->(?P<replace>[\S ]*)<!--timespan:end-->))'
+        r'-->(?P<replace>[\S ]*?)<!--timespan:end-->))'
 
 repository = os.getenv('INPUT_REPOSITORY')
 github_token = os.getenv('INPUT_GITHUB_TOKEN')
@@ -73,13 +73,15 @@ def calculate(format: str, date_str: str, full_string: str, reg: re) -> str:
 def calculate_days(start: datetime, end: datetime, years: bool, months: bool) -> int:
     delta = end - start
     result = delta.days
-    if years:
-        """TODO"""
-        result = result
 
-    if months:
-        """TODO"""
-        result = relativedelta(end, start).days
+    if years or months:
+        # The days forming full years and/or months are removed,
+        # only the remaining days are counted.
+        relative = relativedelta(end, start)
+        result = relative.days
+        if years and not months:
+            # Without %m, the months left after the full years stay part of the days.
+            result = (end - (start + relativedelta(years=relative.years))).days
 
     return result
 
