@@ -73,13 +73,15 @@ def calculate(format: str, date_str: str, full_string: str, reg: re) -> str:
 def calculate_days(start: datetime, end: datetime, years: bool, months: bool) -> int:
     delta = end - start
     result = delta.days
-    if years:
-        """TODO"""
-        result = result
 
-    if months:
-        """TODO"""
-        result = relativedelta(end, start).days
+    if years or months:
+        # The days forming full years and/or months are removed,
+        # only the remaining days are counted.
+        relative = relativedelta(end, start)
+        result = relative.days
+        if years and not months:
+            # Without %m, the months left after the full years stay part of the days.
+            result = (end - (start + relativedelta(years=relative.years))).days
 
     return result
 

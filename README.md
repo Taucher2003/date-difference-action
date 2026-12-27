@@ -13,6 +13,18 @@ You can add these dynamic timespans with `<!--timespan:start(%d)(2021-06-04)-->2
 | -->                  | End of beginning comment          |
 | \<!--timespan:end--> | Marks the end of a timespan       |
 
+### Formats
+
+The format string supports the following specifiers, which can be combined freely:
+
+| Format | Meaning                                                                                      |
+|--------|----------------------------------------------------------------------------------------------|
+| `%y`   | Full years between the given date and today                                                  |
+| `%m`   | Full months between the given date and today; with `%y`, only the months left after the years |
+| `%d`   | Days between the given date and today; days forming the full years and/or months (when `%y`/`%m` are used) are not counted again |
+
+For example, `<!--timespan:start(%y years, %m months, %d days)(2021-06-04)-->5 years, 6 months, 23 days<!--timespan:end-->` displays the time since 2021-06-04 as full years, full months and the remaining days.
+
 ## Action Setup
 
 ```yaml
