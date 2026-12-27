@@ -18,7 +18,7 @@ REGEX = r'(?P<full>(<!--timespan:start' \
         r'\((?P<format>[%a-zA-Z-., \/\\\\]+)\)' \
         r'((\((?P<date>[0-9]{4}[- /.](0[1-9]|1[0-2])[- /.](0[1-9]|[12][0-9]|3[01]))\))' \
         r'|(\(env:(?P<id>[0-9]+)\)))' \
-        r'-->(?P<replace>[\S ]*)<!--timespan:end-->))'
+        r'-->(?P<replace>[\S ]*?)<!--timespan:end-->))'
 
 repository = os.getenv('INPUT_REPOSITORY')
 github_token = os.getenv('INPUT_GITHUB_TOKEN')
