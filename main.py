@@ -71,17 +71,14 @@ def calculate(format: str, date_str: str, full_string: str, reg: re) -> str:
 
 
 def calculate_days(start: datetime, end: datetime, years: bool, months: bool) -> int:
-    delta = end - start
-    result = delta.days
-    if years:
-        """TODO"""
-        result = result
-
     if months:
-        """TODO"""
-        result = relativedelta(end, start).days
+        return relativedelta(end, start).days
 
-    return result
+    if years:
+        full_years = relativedelta(end, start).years
+        start = start + relativedelta(years=full_years)
+
+    return (end - start).days
 
 
 def calculate_months(start: datetime, end: datetime, years: bool) -> int:
